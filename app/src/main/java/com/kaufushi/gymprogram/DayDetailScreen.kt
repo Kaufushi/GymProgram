@@ -120,11 +120,7 @@ fun DayDetailScreen(
 
                     onAddExercise(newExercise)
 
-                    exerciseName = ""
-                    reps = ""
-                    sets = ""
-                    kg = ""
-                    maxKg = ""
+
 
                     showDialog = false
 

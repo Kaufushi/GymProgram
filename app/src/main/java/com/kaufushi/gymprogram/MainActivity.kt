@@ -9,13 +9,17 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.kaufushi.gymprogram.data.Exercise
 import com.kaufushi.gymprogram.data.WorkoutDay
+import com.kaufushi.gymprogram.data.WorkoutWeek
 import com.kaufushi.gymprogram.ui.theme.GymProgramTheme
 import java.util.EventListener
 
@@ -56,11 +60,17 @@ class MainActivity : ComponentActivity() {
 
                             val day = backStackEntry.arguments?.getString("dayName") ?: "Unknown Day"
 
+                            val dailyExercises = remember { mutableStateListOf<Exercise>() }
+
                             DayDetailScreen(
                                 dayName = day ,
-                                exercises = emptyList(),
+                                exercises = dailyExercises,
                                 {navController.popBackStack()},
-                                onAddExercise = {newExercise -> /* TODO */ }
+                                onAddExercise = {newExercise ->
+                                    dailyExercises.add(newExercise)
+
+
+                                }
                             )
 
 
