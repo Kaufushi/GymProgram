@@ -1,10 +1,11 @@
 package com.kaufushi.gymprogram.data
 
 data class Exercise (
-    val sets : Int,
+    val name : String,
     val reps : Int,
-    val maxKg : Int,
-    val name : String
+    val sets : Int,
+    val kg : Int,
+    val maxKg : Int
 
 )
 

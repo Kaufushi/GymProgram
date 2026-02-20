@@ -56,7 +56,12 @@ class MainActivity : ComponentActivity() {
 
                             val day = backStackEntry.arguments?.getString("dayName") ?: "Unknown Day"
 
-                            DayDetailScreen(dayName = day , exercises = emptyList(),{navController.popBackStack()})
+                            DayDetailScreen(
+                                dayName = day ,
+                                exercises = emptyList(),
+                                {navController.popBackStack()},
+                                onAddExercise = {newExercise -> /* TODO */ }
+                            )
 
 
                         }

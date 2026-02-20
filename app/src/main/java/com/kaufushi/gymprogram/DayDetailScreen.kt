@@ -3,6 +3,7 @@ package com.kaufushi.gymprogram
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -14,6 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.input.KeyboardType
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -21,6 +23,7 @@ fun DayDetailScreen(
     dayName: String,
     exercises: List<Exercise>,
     onNavigateBack : () -> Unit,
+    onAddExercise: (Exercise) -> Unit
 ) {
     var showDialog by remember { mutableStateOf(false) }
     Scaffold(
@@ -66,14 +69,66 @@ fun DayDetailScreen(
             onDismissRequest = {},
             title = { Text("Add Exercise") },
             text = {
-                OutlinedTextField(
-                    value = exerciseName,
-                    onValueChange = { newText -> exerciseName = newText },
-                    label = { Text("Exercise Name (e.g. Bench Press)") }
-                )
+                Column() {
+                    OutlinedTextField(
+
+                        value = exerciseName,
+                        onValueChange = { newText -> exerciseName = newText },
+                        label = { Text("Exercise Name (e.g. Bench Press)") }
+
+                    )
+                    OutlinedTextField(
+                        value = reps,
+                        onValueChange = { newText -> reps = newText},
+                        label = { Text ("Reps") },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+
+                    )
+                    OutlinedTextField(
+                        value = sets,
+                        onValueChange = { newText -> sets = newText},
+                        label = { Text ("Sets") },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+
+                    )
+                    OutlinedTextField(
+                        value = kg,
+                        onValueChange = { newText -> kg = newText},
+                        label = { Text ("Kg") },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+
+                    )
+                    OutlinedTextField(
+                        value = maxKg,
+                        onValueChange = { newText -> maxKg = newText},
+                        label = { Text ("Max Kg you have ever done malaka") },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+
+                    )
+                }
             },
             confirmButton = {
-                TextButton(onClick = { /* TODO User clicked Save */ }) {
+                TextButton(onClick = {
+
+                    val newExercise = Exercise(
+                        name = exerciseName,
+                        reps = reps.toIntOrNull() ?: 0 ,
+                        sets = sets.toIntOrNull() ?: 0 ,
+                        kg = kg.toIntOrNull() ?: 0,
+                        maxKg = maxKg.toIntOrNull() ?: 0
+                    )
+
+                    onAddExercise(newExercise)
+
+                    exerciseName = ""
+                    reps = ""
+                    sets = ""
+                    kg = ""
+                    maxKg = ""
+
+                    showDialog = false
+
+                }) {
                     Text("Save")
                 }
             },
